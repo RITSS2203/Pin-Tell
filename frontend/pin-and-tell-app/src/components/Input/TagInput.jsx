@@ -1,0 +1,68 @@
+import React, { useState } from "react";
+import { GrMapLocation } from "react-icons/gr";
+import { MdAdd, MdClose } from "react-icons/md";
+
+const TagInput = ({ tags, setTags }) => {
+  const [inputValue, setInputValue] = useState([""]);
+
+  const addNewTag = () => {
+    if (inputValue.trim() !== "") {
+      setTags([...tags, inputValue.trim()]);
+      setInputValue("");
+    }
+  };
+
+  const handleInputChange = (e) => {
+    setInputValue(e.target.value);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      addNewTag();
+    }
+  };
+
+  const handleRemoveTag = (tagToRemove) => {
+    setTags(tags.filter((tag) => tag !== tagToRemove));
+  };
+
+  return (
+    <div>
+      {tags.length > 0 && (
+        <div className="flex items-center gap-2 flex-wrap mt-2">
+          {tags.map((tag, index) => (
+            <span
+              key={index}
+              className="flex items-center gap-2 text-sm text-cyan-700 bg-cyan-100 px-3 py-1 rounded-full border border-cyan-200 shadow-sm"
+            >
+              <GrMapLocation className="text-sm" />
+              {tag}
+              <button onClick={() => handleRemoveTag(tag)}>
+                <MdClose />
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+      <div className="flex items-center gap-3 mt-3">
+        <input
+          type="text"
+          value={inputValue}
+          className="flex-1 text-sm bg-white border border-cyan-300 focus:border-cyan-500 px-3 py-2 rounded-lg outline-none transition"
+          placeholder="Add Location"
+          onChange={handleInputChange}
+          onKeyDown={handleKeyDown}
+        />
+
+        <button
+          className="w-9 h-9 flex items-center justify-center rounded-lg border border-cyan-500 bg-cyan-50 hover:bg-cyan-500 transition"
+          onClick={addNewTag}
+        >
+          <MdAdd className="text-xl text-cyan-500 hover:text-white transition" />
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default TagInput;
